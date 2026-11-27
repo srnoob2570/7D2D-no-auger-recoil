@@ -542,7 +542,8 @@ done <<< "$TAG_BODY"
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
   note "El tag $TAG ya existe; no se recrea."
 else
-  git tag -a "$TAG" -m "$TAG_SUBJECT" -m "$TAG_BODY"
+  # git's default tag cleanup strips Markdown headings; keep the section intact.
+  git tag -a "$TAG" --cleanup=verbatim -m "$TAG_SUBJECT" -m "$TAG_BODY"
 fi
 if git show-ref --verify --quiet "refs/heads/$BRANCH"; then
   note "La rama $BRANCH ya existe; no se recrea."
