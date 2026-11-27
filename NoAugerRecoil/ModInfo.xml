@@ -2,7 +2,7 @@
 <xml>
 	<Name value="NoAugerRecoil" />
 	<DisplayName value="No Auger Recoil" />
-	<Description value="Quita el retroceso de camara de la barrena. Solo cliente; no requiere instalar nada en el servidor." />
+	<Description value="Quita el retroceso de camara de la barrena y la motosierra. Solo cliente; no requiere instalar nada en el servidor." />
 	<Author value="srnoob" />
 	<Version value="1.0.0" />
 	<Website value="https://github.com/srnoob2570/7days-no-auger-recoil" />

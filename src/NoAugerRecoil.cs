@@ -15,7 +15,8 @@ static class EntityPlayerLocalOnFiredPatch
     static bool Prefix(EntityPlayerLocal __instance)
     {
         var heldItem = __instance.inventory?.holdingItemItemValue;
-        if (heldItem?.ItemClass?.GetItemName() != "meleeToolPickT3Auger")
+        var itemName = heldItem?.ItemClass?.GetItemName();
+        if (itemName != "meleeToolPickT3Auger" && itemName != "meleeToolAxeT3Chainsaw")
             return true;
 
         var avatar = __instance.emodel?.avatarController;

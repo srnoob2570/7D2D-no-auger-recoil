@@ -1,6 +1,6 @@
 # No Auger Recoil
 
-Mod de cliente para **7 Days to Die** que elimina el retroceso de cámara de la **barrena** (`meleeToolPickT3Auger`). El arma sigue disparando y animando con normalidad; solo deja de mover la vista.
+Mod de cliente para **7 Days to Die** que elimina el retroceso de cámara de la **barrena** (`meleeToolPickT3Auger`) y la **motosierra** (`meleeToolAxeT3Chainsaw`). Las herramientas siguen disparando y animando con normalidad; solo dejan de mover la vista.
 
 ## Requisitos
 
@@ -46,10 +46,10 @@ Mods/
 
 ## Cómo funciona
 
-El mod usa Harmony para enganchar `EntityPlayerLocal.OnFired`, el método que aplica el retroceso de cámara. Si el arma en la mano es `meleeToolPickT3Auger`, ejecuta solo la animación de disparo y omite el resto del método; para cualquier otra arma no hace nada.
+El mod usa Harmony para enganchar `EntityPlayerLocal.OnFired`, el método que aplica el retroceso de cámara. Si el arma en la mano es `meleeToolPickT3Auger` o `meleeToolAxeT3Chainsaw`, ejecuta solo la animación de disparo y omite el resto del método; para cualquier otra arma no hace nada.
 
 - No modifica daño, cadencia, alcance ni dispersión.
-- No toca la motosierra.
+- Cubre la barrena y la motosierra; no toca otras armas.
 - No se ejecuta en el servidor.
 
 ## Compilar
