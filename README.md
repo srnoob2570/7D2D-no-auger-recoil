@@ -1,0 +1,69 @@
+# No Auger Recoil
+
+Mod de cliente para **7 Days to Die** que elimina el retroceso de cámara de la **barrena** (`meleeToolPickT3Auger`). El arma sigue disparando y animando con normalidad; solo deja de mover la vista.
+
+## Requisitos
+
+- 7 Days to Die con EAC desactivado.
+- `0_TFP_Harmony` instalado en `Mods/` (viene con el juego).
+- No requiere instalar nada en el servidor. Es un mod solo de cliente.
+
+## Instalación
+
+1. Copia la carpeta `NoAugerRecoil/` a:
+   `7 Days To Die/Mods/`
+2. Reinicia el juego.
+3. Entra al mundo y dispara la barrena.
+
+La estructura instalada debe quedar así:
+
+```text
+Mods/
+└── NoAugerRecoil/
+    ├── ModInfo.xml
+    └── NoAugerRecoil.dll
+```
+
+## Estructura del repositorio
+
+```text
+.
+├── NoAugerRecoil/          # carpeta que se instala en Mods/
+│   ├── ModInfo.xml
+│   └── NoAugerRecoil.dll
+├── src/
+│   └── NoAugerRecoil.cs    # código fuente
+├── README.md
+└── .gitignore
+```
+
+`ModInfo.xml` y el DLL deben quedar en la raíz de `NoAugerRecoil/`: el cargador de mods del juego solo busca DLLs en ese nivel.
+
+## Cómo funciona
+
+El mod usa Harmony para enganchar `EntityPlayerLocal.OnFired`, el método que aplica el retroceso de cámara. Si el arma en la mano es `meleeToolPickT3Auger`, ejecuta solo la animación de disparo y omite el resto del método; para cualquier otra arma no hace nada.
+
+- No modifica daño, cadencia, alcance ni dispersión.
+- No toca la motosierra.
+- No se ejecuta en el servidor.
+
+## Compilar
+
+Requiere `mcs` (Mono) y una instalación local del juego:
+
+```bash
+GAME_DIR="$HOME/.local/share/Steam/steamapps/common/7 Days To Die"
+MANAGED="$GAME_DIR/7DaysToDie_Data/Managed"
+
+mcs -target:library -out:NoAugerRecoil/NoAugerRecoil.dll \
+  -r:"$MANAGED/Assembly-CSharp.dll" \
+  -r:"$GAME_DIR/Mods/0_TFP_Harmony/0Harmony.dll" \
+  -r:"$MANAGED/UnityEngine.CoreModule.dll" \
+  -r:"$MANAGED/UnityEngine.dll" \
+  -r:"$MANAGED/netstandard.dll" \
+  src/NoAugerRecoil.cs
+```
+
+## Estado
+
+El juego carga e inicializa el mod correctamente (verificado en el log). No se ha probado en una partida real.
