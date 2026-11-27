@@ -33,6 +33,10 @@ Mods/
 │   └── NoAugerRecoil.dll
 ├── src/
 │   └── NoAugerRecoil.cs    # código fuente
+├── scripts/
+│   └── release-wizard.sh   # asistente de releases
+├── .release/               # convenciones del flujo de release
+├── CHANGELOG.md
 ├── README.md
 └── .gitignore
 ```
@@ -63,6 +67,24 @@ mcs -target:library -out:NoAugerRecoil/NoAugerRecoil.dll \
   -r:"$MANAGED/netstandard.dll" \
   src/NoAugerRecoil.cs
 ```
+
+## Releases
+
+El repositorio incluye un wizard interactivo que sigue el flujo de `.release/`:
+
+```bash
+./scripts/release-wizard.sh
+```
+
+El wizard:
+
+1. Comprueba que el árbol esté limpio y que `gh` esté autenticado.
+2. Propone la siguiente versión a partir de los commits y te deja cambiarla.
+3. Genera la sección del `CHANGELOG.md` y te la enseña para aprobarla.
+4. Actualiza `NoAugerRecoil/ModInfo.xml`, crea el commit `chore(release): vX.Y.Z`, el tag anotado y la rama `release/vX.Y.Z`.
+5. Enseña exactamente qué va a pushear y pide una última confirmación antes de publicar el release en GitHub.
+
+Necesita `gh auth login`, Python 3 y un editor de texto (`$EDITOR`, `nano`, `vim` o `vi`). Si cancelas en la última confirmación, los comandos para terminar la publicación quedan en pantalla.
 
 ## Estado
 
