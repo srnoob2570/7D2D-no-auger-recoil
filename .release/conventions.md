@@ -4,13 +4,14 @@
 
 - `versionFile` is `NoAugerRecoil/ModInfo.xml` because that is the version the game reads and shows.
 - `githubReleases` is enabled: every tag also gets a GitHub release.
-- No publish target: the mod is distributed as the `NoAugerRecoil/` folder; there is no package registry.
+- No publish target: the mod is distributed as a ZIP asset built from `NoAugerRecoil/`; there is no package registry.
 
 ## Gotchas
 
 - Keep `ModInfo.xml` and the DLL at the root of `NoAugerRecoil/`; the game only loads DLLs from that level.
 - The first release has no previous tag, so its changelog omits the full-changelog compare link.
 - `gh release create --notes-from-tag` uses the annotated tag body; keep the changelog section in the tag.
+- The release asset is `dist/NoAugerRecoil-vX.Y.Z.zip`; it contains the `NoAugerRecoil/` folder at its root and is not committed.
 
 ## Preferences
 

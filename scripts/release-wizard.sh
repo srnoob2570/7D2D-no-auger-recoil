@@ -208,7 +208,9 @@ REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || true)
 [[ -n "$REPO_ROOT" ]] || { printf 'No estoy dentro de un repositorio git.\n' >&2; exit 1; }
 cd "$REPO_ROOT"
 
-VERSION_FILE="NoAugerRecoil/ModInfo.xml"
+MOD_FOLDER="NoAugerRecoil"
+DIST_DIR="dist"
+VERSION_FILE="$MOD_FOLDER/ModInfo.xml"
 CHANGELOG="CHANGELOG.md"
 RELEASE_CONFIG=".release/config.json"
 TAG_PREFIX="v"
@@ -235,6 +237,7 @@ release_finish() {
   note "Versión: $RELEASE_VERSION"
   note "Tag: $TAG"
   note "Rama: $BRANCH"
+  note "ZIP: $ASSET"
   note "GitHub: https://github.com/$REPO_SLUG/releases/tag/$TAG"
   printf '\n'
 }
@@ -392,6 +395,20 @@ with open(path, "w", encoding="utf-8") as f:
 PY
 }
 
+build_asset() {
+  local asset="$1"
+  mkdir -p "$(dirname "$asset")"
+  python3 - "$MOD_FOLDER" "$asset" <<'PY'
+import pathlib, sys, zipfile
+
+folder, asset = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+with zipfile.ZipFile(asset, "w", zipfile.ZIP_DEFLATED) as z:
+    for path in sorted(folder.rglob("*")):
+        if path.is_file() and path.name != ".DS_Store":
+            z.write(path, path.as_posix())
+PY
+}
+
 run_wizard() {
 
 TOTAL_STAGES=5
@@ -546,14 +563,19 @@ say "Commit: $(git rev-parse --short HEAD)"
 printf '\n'
 printf '%s\n' "$TAG_BODY"
 printf '\n'
+ASSET="$DIST_DIR/$MOD_FOLDER-$TAG.zip"
+build_asset "$ASSET"
+say "ZIP: $ASSET"
 say "Se ejecutará:"
 step "git push origin $CURRENT_BRANCH"
 step "git push origin $TAG"
 step "git push origin $BRANCH"
-step "gh release create $TAG --title $TAG --notes-from-tag"
+step "gh release create $TAG --title $TAG --notes-from-tag $ASSET"
+step "si el release ya existe: gh release upload $TAG $ASSET --clobber"
 printf '\n'
 if ! confirm "¿Publicar ahora?"; then
   warn "No se publicó nada. El commit, tag y rama local quedaron creados."
+  note "El ZIP quedó en $ASSET."
   note "Para terminar más tarde, ejecuta los comandos de arriba."
   exit 0
 fi
@@ -562,9 +584,10 @@ git push origin "$CURRENT_BRANCH"
 git push origin "$TAG"
 git push origin "$BRANCH"
 if gh release view "$TAG" >/dev/null 2>&1; then
-  note "El release de GitHub ya existe; no se recrea."
+  note "El release de GitHub ya existe; se actualiza el ZIP."
+  gh release upload "$TAG" "$ASSET" --clobber
 else
-  gh release create "$TAG" --title "$TAG" --notes-from-tag
+  gh release create "$TAG" --title "$TAG" --notes-from-tag "$ASSET"
 fi
 
 release_finish

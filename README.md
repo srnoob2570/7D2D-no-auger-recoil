@@ -10,8 +10,9 @@ Mod de cliente para **7 Days to Die** que elimina el retroceso de cámara de la 
 
 ## Instalación
 
-1. Copia la carpeta `NoAugerRecoil/` a:
+1. Descarga `NoAugerRecoil-vX.Y.Z.zip` desde la sección Releases y descomprímelo en:
    `7 Days To Die/Mods/`
+   También puedes copiar la carpeta `NoAugerRecoil/` del repositorio.
 2. Reinicia el juego.
 3. Entra al mundo y dispara la barrena.
 
@@ -82,9 +83,9 @@ El wizard:
 2. Propone la siguiente versión a partir de los commits y te deja cambiarla.
 3. Genera la sección del `CHANGELOG.md` y te la enseña para aprobarla.
 4. Actualiza `NoAugerRecoil/ModInfo.xml`, crea el commit `chore(release): vX.Y.Z`, el tag anotado y la rama `release/vX.Y.Z`.
-5. Enseña exactamente qué va a pushear y pide una última confirmación antes de publicar el release en GitHub.
+5. Genera `dist/NoAugerRecoil-vX.Y.Z.zip`, enseña exactamente qué va a pushear y pide una última confirmación antes de publicar el release en GitHub con el ZIP adjunto.
 
-Necesita `gh auth login`, Python 3 y un editor de texto (`$EDITOR`, `nano`, `vim` o `vi`). Si cancelas en la última confirmación, los comandos para terminar la publicación quedan en pantalla.
+Necesita `gh auth login`, Python 3 y un editor de texto (`$EDITOR`, `nano`, `vim` o `vi`). Si cancelas en la última confirmación, los comandos para terminar la publicación quedan en pantalla. El ZIP contiene la carpeta `NoAugerRecoil/` en la raíz, lista para descomprimir en `Mods/`.
 
 ## Estado
 
